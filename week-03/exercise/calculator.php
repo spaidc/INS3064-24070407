@@ -4,7 +4,7 @@
  * Student ID:   24070407
  * Course:       INS3064 — Multimedia Design and Web Development
  * Assignment:   Week 03 — Exercise B: "Calculator Form"
- * Date:         2026-12-19
+ * Date:         2026-09-24
  */
 
 $num1Input = "";

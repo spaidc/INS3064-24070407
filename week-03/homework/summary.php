@@ -5,7 +5,7 @@ session_start();
  * Student ID:   24070407
  * Course:       INS3064 — Multimedia Design and Web Development
  * Assignment:   Week 03 — Homework 03: Page 3 — Summary Page
- * Date:         2026-12-19
+ * Date:         2026-09-24
  */
 
 // Handle "Start Over" via POST or query parameter

@@ -5,7 +5,7 @@ session_start();
  * Student ID:   24070407
  * Course:       INS3064 — Multimedia Design and Web Development
  * Assignment:   Week 03 — Homework 03: Page 1 — Registration Form
- * Date:         2026-12-19
+ * Date:         2026-09-24
  */
 
 $allowedGenders = ["Male", "Female", "Other"];
