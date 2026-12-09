@@ -1,0 +1,28 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies
+vendor/
+node_modules/
+
+# Media and archives (videos go to YouTube, not Git)
+*.mp4
+*.mkv
+*.mov
+*.zip
+*.rar
+
+# Logs and local secrets
+*.log
+.env
+
+# Local workspace agent, planning & reference files (do not commit to course repo)
+AGENTS.md
+PROGRESS.md
+WORK_BREAKDOWN.md
+class_dates.md
+Student Handbook (A–Z) — INS3064 · Multimedia Design and Web Development.html
+*Student Handbook*.html
