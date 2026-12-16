@@ -188,7 +188,7 @@ INSERT INTO members (full_name, email, phone, is_active, joined_date) VALUES
 
 INSERT INTO borrowings (book_id, member_id, borrow_date, due_date, return_date, status) VALUES
 (1, 1, '2026-11-01', '2026-11-15', '2026-11-12', 'returned'),
-(2, 1, '2026-12-05', '2026-12-19', NULL,         'borrowed'),
+(2, 1, '2026-12-05', '2026-12-16', NULL,         'borrowed'),
 (3, 2, '2026-11-20', '2026-12-04', NULL,         'overdue'),
 (5, 2, '2026-12-10', '2026-12-24', NULL,         'borrowed'),
 (4, 3, '2026-10-15', '2026-10-29', '2026-10-27', 'returned');
