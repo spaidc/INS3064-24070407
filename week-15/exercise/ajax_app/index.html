@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 15 Exercise B &amp; C — AJAX Product List &amp; Live Search</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+</head>
+<body>
+    <main class="container">
+        <header class="page-header">
+            <h1>AJAX Product Manager</h1>
+            <p class="subtitle">INS3064 · Week 15 Exercises B &amp; C (JSON API + 300ms Debounced Live Search) · Giang Anh Tu (24070407)</p>
+        </header>
+
+        <div id="status-message" class="alert" style="display: none;"></div>
+
+        <!-- Add Product Form (Exercise B) -->
+        <section class="card">
+            <h2>Add New Product</h2>
+            <form id="add-product-form" class="add-form" novalidate>
+                <div class="field">
+                    <label for="product-name">Product Name</label>
+                    <input type="text" id="product-name" name="name" required maxlength="150" placeholder="e.g., Wireless Mouse">
+                </div>
+                <div class="field">
+                    <label for="product-price">Price ($)</label>
+                    <input type="number" id="product-price" name="price" step="0.01" min="0.01" required placeholder="29.99">
+                </div>
+                <div class="field">
+                    <label for="product-stock">Stock</label>
+                    <input type="number" id="product-stock" name="stock" step="1" min="0" required placeholder="15">
+                </div>
+                <div class="field field-submit">
+                    <button type="submit" class="btn btn-primary">Add Product</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Search + Product Table (Exercises B & C) -->
+        <section class="card">
+            <div class="list-header">
+                <h2>Product Catalog</h2>
+                <div id="loading-indicator" class="loading-pill" style="display: none;">
+                    <span class="spinner" aria-hidden="true"></span>
+                    <span id="loading-text">Loading...</span>
+                </div>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Search products (300ms live debounce)..." autocomplete="off">
+                <button type="button" id="clear-search-btn" class="btn btn-secondary">Clear</button>
+            </div>
+            <div id="search-results-info" class="results-info"></div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Product Name</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="product-table-body">
+                        <!-- Rendered dynamically via jQuery -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        $(function () {
+            var currentQuery = '';
+
+            // XSS-safe HTML escaper
+            function escapeHtml(value) {
+                return String(value)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            // Safely escape text first, then highlight search substring with <mark>
+            function highlightMatch(text, query) {
+                var safeText = escapeHtml(text);
+                var trimmed = $.trim(query);
+                if (!trimmed) {
+                    return safeText;
+                }
+                var escapedQuery = escapeHtml(trimmed).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                var regex = new RegExp('(' + escapedQuery + ')', 'gi');
+                return safeText.replace(regex, '<mark>$1</mark>');
+            }
+
+            function debounce(func, delay) {
+                var timer;
+                return function () {
+                    var context = this;
+                    var args = arguments;
+                    clearTimeout(timer);
+                    timer = setTimeout(function () {
+                        func.apply(context, args);
+                    }, delay);
+                };
+            }
+
+            function showAlert(type, message) {
+                $('#status-message')
+                    .removeClass('alert-success alert-error')
+                    .addClass(type === 'success' ? 'alert-success' : 'alert-error')
+                    .text(message)
+                    .stop(true, true)
+                    .fadeIn(150);
+            }
+
+            function setLoading(isLoading, label) {
+                if (isLoading) {
+                    $('#loading-text').text(label || 'Loading...');
+                    $('#loading-indicator').stop(true, true).fadeIn(100);
+                } else {
+                    $('#loading-indicator').stop(true, true).fadeOut(150);
+                }
+            }
+
+            function renderProducts(products, query, totalCount) {
+                var $tbody = $('#product-table-body');
+                $tbody.empty();
+
+                var total = typeof totalCount === 'number' ? totalCount : products.length;
+                if ($.trim(query) !== '') {
+                    $('#search-results-info').text(
+                        'Showing ' + products.length + ' result(s) for "' + query + '" (out of ' + total + ' total)'
+                    );
+                } else {
+                    $('#search-results-info').text('Showing ' + products.length + ' of ' + total + ' products');
+                }
+
+                if (!products.length) {
+                    $tbody.append(
+                        '<tr><td colspan="5" class="empty-cell">No products found.</td></tr>'
+                    );
+                    return;
+                }
+
+                $.each(products, function (_, item) {
+                    var formattedPrice = '$' + Number(item.price).toFixed(2);
+                    var rowHtml =
+                        '<tr data-id="' + Number(item.id) + '">' +
+                        '<td>' + Number(item.id) + '</td>' +
+                        '<td class="product-name-cell">' + highlightMatch(item.name, query) + '</td>' +
+                        '<td>' + escapeHtml(formattedPrice) + '</td>' +
+                        '<td>' + Number(item.stock) + '</td>' +
+                        '<td>' +
+                        '<button type="button" class="btn btn-danger btn-sm btn-delete" ' +
+                        'data-id="' + Number(item.id) + '" data-name="' + escapeHtml(item.name) + '">Delete</button>' +
+                        '</td>' +
+                        '</tr>';
+                    $tbody.append(rowHtml);
+                });
+            }
+
+            function loadProducts() {
+                setLoading(true, 'Loading...');
+                $.ajax({
+                    url: 'api.php',
+                    method: 'GET',
+                    data: { action: 'list' },
+                    dataType: 'json',
+                    success: function (res) {
+                        if (res && res.success) {
+                            renderProducts(res.products || [], '', (res.products || []).length);
+                        } else {
+                            showAlert('error', (res && res.error) || 'Failed to load products.');
+                        }
+                    },
+                    error: function () {
+                        showAlert('error', 'Unable to reach product API.');
+                    },
+                    complete: function () {
+                        setLoading(false);
+                    }
+                });
+            }
+
+            function runSearch(query) {
+                currentQuery = query;
+                setLoading(true, query ? 'Searching...' : 'Loading...');
+                $.ajax({
+                    url: 'search.php',
+                    method: 'GET',
+                    data: { q: query },
+                    dataType: 'json',
+                    success: function (res) {
+                        if (res && res.success) {
+                            renderProducts(res.products || [], res.query || '', res.total);
+                        } else {
+                            showAlert('error', (res && res.error) || 'Search request failed.');
+                        }
+                    },
+                    error: function () {
+                        showAlert('error', 'Search failed due to a network or server error.');
+                    },
+                    complete: function () {
+                        setLoading(false);
+                    }
+                });
+            }
+
+            // Exercise B: Add Product via AJAX POST
+            $('#add-product-form').on('submit', function (e) {
+                e.preventDefault();
+                var payload = {
+                    name: $.trim($('#product-name').val()),
+                    price: $.trim($('#product-price').val()),
+                    stock: $.trim($('#product-stock').val())
+                };
+
+                setLoading(true, 'Saving...');
+                $.ajax({
+                    url: 'api.php?action=add',
+                    method: 'POST',
+                    data: payload,
+                    dataType: 'json',
+                    success: function (res) {
+                        if (res && res.success) {
+                            $('#add-product-form')[0].reset();
+                            showAlert('success', res.message || 'Product added.');
+                            if (currentQuery !== '') {
+                                runSearch(currentQuery);
+                            } else {
+                                loadProducts();
+                            }
+                        } else {
+                            showAlert('error', (res && res.message) || 'Validation failed.');
+                        }
+                    },
+                    error: function (xhr) {
+                        var msg = 'Could not add product.';
+                        if (xhr.responseJSON && xhr.responseJSON.message) {
+                            msg = xhr.responseJSON.message;
+                        }
+                        showAlert('error', msg);
+                    },
+                    complete: function () {
+                        setLoading(false);
+                    }
+                });
+            });
+
+            // Exercise B: Delete Product via Event Delegation
+            $(document).on('click', '.btn-delete', function () {
+                var $btn = $(this);
+                var id = $btn.data('id');
+                var name = $btn.data('name');
+
+                if (!window.confirm('Delete "' + name + '"?')) {
+                    return;
+                }
+
+                setLoading(true, 'Deleting...');
+                $.ajax({
+                    url: 'api.php?action=delete',
+                    method: 'POST',
+                    data: { id: id },
+                    dataType: 'json',
+                    success: function (res) {
+                        if (res && res.success) {
+                            showAlert('success', res.message || 'Product deleted.');
+                            if (currentQuery !== '') {
+                                runSearch(currentQuery);
+                            } else {
+                                loadProducts();
+                            }
+                        } else {
+                            showAlert('error', (res && res.error) || 'Delete failed.');
+                        }
+                    },
+                    error: function () {
+                        showAlert('error', 'Error deleting product.');
+                    },
+                    complete: function () {
+                        setLoading(false);
+                    }
+                });
+            });
+
+            // Exercise C Bonus: Debounced 300ms Live Search
+            var debouncedSearch = debounce(function () {
+                runSearch($.trim($('#search-input').val()));
+            }, 300);
+
+            $('#search-input').on('keyup', debouncedSearch);
+
+            $('#clear-search-btn').on('click', function () {
+                $('#search-input').val('');
+                currentQuery = '';
+                loadProducts();
+            });
+
+            // Initial load
+            loadProducts();
+        });
+    </script>
+</body>
+</html>

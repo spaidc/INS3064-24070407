@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 15 Exercise A — Interactive UI with jQuery</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+</head>
+<body>
+    <main class="container">
+        <header class="page-header">
+            <h1>jQuery Interactive UI Components</h1>
+            <p class="subtitle">INS3064 · Week 15 Exercise A · Giang Anh Tu (24070407)</p>
+        </header>
+
+        <!-- Part 1: Accordion Menu -->
+        <section class="card">
+            <h2>1. Accordion Menu</h2>
+            <p class="hint">Click a header to expand its section while automatically collapsing others.</p>
+
+            <div class="accordion" id="course-accordion">
+                <div class="accordion-item">
+                    <button type="button" class="accordion-header" aria-expanded="false">
+                        <span>PHP Basics</span>
+                        <span class="accordion-icon" aria-hidden="true">+</span>
+                    </button>
+                    <div class="accordion-panel">
+                        <p>PHP executes on the server, processes form submissions safely with superglobals, and renders dynamic HTML escaped via <code>htmlspecialchars()</code>.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button type="button" class="accordion-header" aria-expanded="false">
+                        <span>MySQL &amp; PDO</span>
+                        <span class="accordion-icon" aria-hidden="true">+</span>
+                    </button>
+                    <div class="accordion-panel">
+                        <p>PDO prepared statements separate SQL structure from user parameters to prevent SQL injection while supporting portable relational queries.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button type="button" class="accordion-header" aria-expanded="false">
+                        <span>Sessions &amp; Security</span>
+                        <span class="accordion-icon" aria-hidden="true">+</span>
+                    </button>
+                    <div class="accordion-panel">
+                        <p>Authenticated sessions rely on <code>httponly</code> cookies, <code>session_regenerate_id(true)</code>, password hashing, and CSRF tokens verified with <code>hash_equals()</code>.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button type="button" class="accordion-header" aria-expanded="false">
+                        <span>jQuery &amp; AJAX</span>
+                        <span class="accordion-icon" aria-hidden="true">+</span>
+                    </button>
+                    <div class="accordion-panel">
+                        <p>jQuery simplifies DOM traversal, animations, event delegation, and asynchronous JSON communication via <code>$.ajax()</code> without full-page reloads.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part 2: Tab Navigation -->
+        <section class="card">
+            <h2>2. Tab Navigation</h2>
+            <p class="hint">Switch content panels seamlessly using <code>data-tab</code> attributes.</p>
+
+            <div class="tabs-wrapper">
+                <div class="tab-bar" role="tablist">
+                    <button type="button" class="tab-btn active" data-tab="overview" role="tab" aria-selected="true">Overview</button>
+                    <button type="button" class="tab-btn" data-tab="features" role="tab" aria-selected="false">Features</button>
+                    <button type="button" class="tab-btn" data-tab="contact" role="tab" aria-selected="false">Contact</button>
+                </div>
+
+                <div class="tab-panels">
+                    <div class="tab-panel active" id="tab-overview" role="tabpanel">
+                        <h3>Course Overview</h3>
+                        <p>INS3064 covers responsive UI architecture, PHP server-side engineering, relational database design, application security, and asynchronous jQuery interactions.</p>
+                    </div>
+                    <div class="tab-panel" id="tab-features" role="tabpanel">
+                        <h3>Key UI Features</h3>
+                        <ul>
+                            <li>Smooth CSS + jQuery slide animations with single-panel accordion lock.</li>
+                            <li>Attribute-driven tab switching initialized cleanly on document ready.</li>
+                            <li>Accessible modal dialog supporting button, backdrop click, and Escape key dismissal.</li>
+                        </ul>
+                    </div>
+                    <div class="tab-panel" id="tab-contact" role="tabpanel">
+                        <h3>Student Details</h3>
+                        <p><strong>Name:</strong> Giang Anh Tu<br><strong>Student ID:</strong> 24070407<br><strong>Class:</strong> INS306402</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part 3: Modal Popup -->
+        <section class="card">
+            <h2>3. Modal Popup Dialog</h2>
+            <p class="hint">Open the dialog and dismiss it via Close button, dark backdrop click, or pressing <code>Esc</code>.</p>
+            <button type="button" id="open-modal-btn" class="btn-primary">Open Modal</button>
+        </section>
+    </main>
+
+    <!-- Modal Overlay -->
+    <div id="demo-modal-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" style="display: none;">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 id="modal-title">jQuery Modal Notification</h3>
+                <button type="button" class="modal-close-x js-close-modal" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>This dialog fades in smoothly using jQuery <code>.fadeIn()</code> and can be closed by clicking the close controls, clicking outside the dialog box, or pressing the <strong>Escape</strong> key.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary js-close-modal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(function () {
+            // Part 1: Accordion (single open section at a time)
+            $('#course-accordion').on('click', '.accordion-header', function () {
+                var $header = $(this);
+                var $panel = $header.next('.accordion-panel');
+                var isOpening = !$header.hasClass('active');
+
+                $('#course-accordion .accordion-header')
+                    .not($header)
+                    .removeClass('active')
+                    .attr('aria-expanded', 'false')
+                    .find('.accordion-icon')
+                    .text('+');
+
+                $('#course-accordion .accordion-panel').not($panel).stop(true, true).slideUp(200);
+
+                $header.toggleClass('active', isOpening).attr('aria-expanded', isOpening ? 'true' : 'false');
+                $header.find('.accordion-icon').text(isOpening ? '−' : '+');
+                $panel.stop(true, true).slideToggle(200);
+            });
+
+            // Part 2: Tabs (first tab active by default on load)
+            $('.tab-bar').on('click', '.tab-btn', function () {
+                var target = $(this).data('tab');
+
+                $('.tab-btn').removeClass('active').attr('aria-selected', 'false');
+                $(this).addClass('active').attr('aria-selected', 'true');
+
+                $('.tab-panel').removeClass('active').hide();
+                $('#tab-' + target).addClass('active').fadeIn(180);
+            });
+
+            // Part 3: Modal Popup (open button, Close/X button, overlay click, Escape key)
+            function closeModal() {
+                $('#demo-modal-overlay').stop(true, true).fadeOut(180);
+            }
+
+            $('#open-modal-btn').on('click', function () {
+                $('#demo-modal-overlay').stop(true, true).fadeIn(200);
+            });
+
+            $('.js-close-modal').on('click', function () {
+                closeModal();
+            });
+
+            $('#demo-modal-overlay').on('click', function (e) {
+                if ($(e.target).is('#demo-modal-overlay')) {
+                    closeModal();
+                }
+            });
+
+            $(document).on('keydown', function (e) {
+                if (e.key === 'Escape' && $('#demo-modal-overlay').is(':visible')) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
