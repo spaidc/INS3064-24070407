@@ -6,8 +6,8 @@ Structured exception handling in PHP (`try-catch-finally`), creating domain-spec
 ## Assignments
 | Assignment | Folder | Demo Video |
 |---|---|---|
-| In-Class Exercise (A, B, C Bonus) | [exercise/](exercise/) | _Pending_ |
-| Homework 09 — Robust Calculator | [homework/](homework/) | _Pending_ |
+| In-Class Exercise (A, B, C Bonus) | [exercise/](exercise/) | [Watch Demo](https://youtu.be/-ntafFF8lAg) |
+| Homework 09 — Robust Calculator | [homework/](homework/) | [Watch Demo](https://youtu.be/phvwXfQTPIc) |
 
 ## Key Takeaways
 1. **Typed Exception Hierarchies:** Distinct exception classes (`ValidationException`, `DatabaseException`, `DivisionByZeroException`) allow tailored recovery and UI messages per failure category.

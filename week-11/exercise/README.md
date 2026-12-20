@@ -39,4 +39,4 @@ Practice PHP Object-Oriented Programming and MVC architecture across three parts
 - **Preventing unsafe dynamic column names in `Model::create()` and `Model::update()`:** Added `assertSafeIdentifier()` matching `/^[a-zA-Z_][a-zA-Z0-9_]*$/` before building SQL column lists, while binding all values via named placeholders.
 
 ## Demo video
-_Pending — add YouTube URL once recorded_
+https://youtu.be/3XNbcAxLsXk

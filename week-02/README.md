@@ -6,8 +6,8 @@ Working with PHP variables, arithmetic and comparison operators, conditional bra
 ## Assignments
 | Assignment | Folder | Demo Video |
 |---|---|---|
-| In-Class Exercise (A, B, C Bonus) | [exercise/](exercise/) | _Pending_ |
-| Homework 02 — Student Grade Calculator | [homework/](homework/) | _Pending_ |
+| In-Class Exercise (A, B, C Bonus) | [exercise/](exercise/) | [Watch Demo](https://youtu.be/y_UF_ag9Kjg) |
+| Homework 02 — Student Grade Calculator | [homework/](homework/) | [Watch Demo](https://youtu.be/XS7ABUAoo8o) |
 
 ## Key Takeaways
 1. **Functions & Reusability:** Encapsulating formulas and grading rules into dedicated functions (`calculateBmi`, `isPrime`, `calculateAverage`, `assignGrade`) keeps templates concise and avoids duplicated logic.

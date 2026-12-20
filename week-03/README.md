@@ -6,8 +6,8 @@ Handling HTTP `POST` submissions with `$_POST`, performing server-side validatio
 ## Assignments
 | Assignment | Folder | Demo Video |
 |---|---|---|
-| In-Class Exercise (A, B, C Bonus) | [exercise/](exercise/) | _Pending_ |
-| Homework 03 — Registration & Survey Form | [homework/](homework/) | _Pending_ |
+| In-Class Exercise (A, B, C Bonus) | [exercise/](exercise/) | [Watch Demo](https://youtu.be/q1BVPSMS7eo) |
+| Homework 03 — Registration & Survey Form | [homework/](homework/) | [Watch Demo](https://youtu.be/GKhZdBf8Gd4) |
 
 ## Key Takeaways
 1. **Server-Side Validation First:** Client-side HTML5 attributes help UX, but PHP must always re-validate every input (`filter_var`, `preg_match`, `in_array`, numeric bounds).

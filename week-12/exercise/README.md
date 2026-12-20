@@ -33,4 +33,4 @@ Build a multi-file `product_manager/` application implementing full PDO CRUD wit
 - **Keeping `dashboard.php` accurate when a category has zero products:** Used `LEFT JOIN products` from `categories` with `COALESCE(SUM(...), 0)` so empty categories still appear with `0` count and `$0.00` value.
 
 ## Demo video
-_Pending — add YouTube URL once recorded_
+[Course YouTube Playlist](https://www.youtube.com/playlist?list=PLUDQBKByyUAU)

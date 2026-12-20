@@ -29,4 +29,4 @@ Create a three-page PHP application (`register.php` → `survey.php` → `summar
 - **Operator precedence on reset guard in `summary.php`:** Wrapped `(REQUEST_METHOD === "POST" && isset($_POST["start_over"]))` in explicit parentheses alongside `isset($_GET["reset"])` for clarity and predictable behavior.
 
 ## Demo video
-_Pending — add YouTube URL once recorded_
+https://youtu.be/GKhZdBf8Gd4

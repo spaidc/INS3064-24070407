@@ -28,4 +28,4 @@ Build a single-file PDO product management application (`session10_exercise.php`
 - **Native prepared statements rejecting string-bound `LIMIT` parameters:** Bound `:offset` and `:perPage` explicitly with `PDO::PARAM_INT` on the `PDOStatement` before calling `execute()`.
 
 ## Demo video
-_Pending — add YouTube URL once recorded_
+https://youtu.be/flMbQ3palgY

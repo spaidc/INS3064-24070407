@@ -13,4 +13,4 @@ This folder is the Week 14 copy-forward of `product_app/` hardened with:
 See [`SECURITY_CHECKLIST.md`](SECURITY_CHECKLIST.md) for the full 8-category audit checklist.
 
 ## Demo video
-_Pending — add YouTube URL once recorded_
+[Course YouTube Playlist](https://www.youtube.com/playlist?list=PLUDQBKByyUAU)

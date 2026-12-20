@@ -27,4 +27,4 @@ Build a single-file, self-contained HTML5 personal portfolio page (`portfolio.ph
 - **Maintaining high contrast and single-file portability:** Avoiding external font CDNs and CSS frameworks meant relying on system font stacks and CSS custom properties, ensuring the page renders consistently offline on `localhost`.
 
 ## Demo video
-_Pending — add YouTube URL once recorded_
+https://youtu.be/tF0GwsI5aKU

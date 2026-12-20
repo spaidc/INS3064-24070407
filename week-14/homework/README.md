@@ -37,4 +37,4 @@ Copy `week-13/homework/product_app/` into `week-14/homework/product_app/` and ha
   **Solution:** Because `product_app` relies solely on local `public/css/style.css` (zero third-party CDNs), `default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:` enforces tight script isolation while preserving all styles and previews.
 
 ## Demo video
-_Pending — add YouTube URL once recorded_
+[Course YouTube Playlist](https://www.youtube.com/playlist?list=PLUDQBKByyUAU)

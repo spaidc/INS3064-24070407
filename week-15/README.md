@@ -3,8 +3,8 @@
 **Topic:** Client-Side Interactivity with jQuery, Asynchronous JSON APIs, Debounced Live Search, and Progressive Enhancement
 
 ## Submissions
-- **In-Class Exercises (A, B, C Bonus):** [`exercise/`](exercise/README.md) — Demo video: _Pending_
-- **Homework 15 (Product App + jQuery AJAX):** [`homework/`](homework/README.md) — Demo video: _Pending_
+- **In-Class Exercises (A, B, C Bonus):** [`exercise/`](exercise/README.md) — Demo video: [Course Playlist](https://www.youtube.com/playlist?list=PLUDQBKByyUAU)
+- **Homework 15 (Product App + jQuery AJAX):** [`homework/`](homework/README.md) — Demo video: [Course Playlist](https://www.youtube.com/playlist?list=PLUDQBKByyUAU)
 
 ## Key Takeaways
 1. Pair `$(document).on(...)` event delegation with XSS-safe DOM rendering so dynamically loaded AJAX rows stay interactive without page reloads.

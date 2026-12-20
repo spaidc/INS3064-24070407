@@ -26,4 +26,4 @@ Practice core SQL CRUD, advanced querying, and analytical business reporting on 
 - **Session-variable ranking order in MariaDB 10.4 (Report 3):** MariaDB's optimizer merged the inner `ORDER BY` before computing `@cat_rank` until `LIMIT 1000` was added inside the derived subquery, forcing sorted materialization and producing accurate per-category price ranks.
 
 ## Demo video
-_Pending — add YouTube URL once recorded_
+https://youtu.be/Zru87edDmAY

@@ -6,8 +6,8 @@ Session-based authentication (`session_start()`, `session_regenerate_id(true)`),
 ## Assignments
 | Assignment | Folder | Demo Video |
 |---|---|---|
-| In-Class Exercise (A, B, C Bonus) | [exercise/](exercise/) | _Pending_ |
-| Homework 13 — Product App + Authentication | [homework/](homework/) | _Pending_ |
+| In-Class Exercise (A, B, C Bonus) | [exercise/](exercise/) | [Course Playlist](https://www.youtube.com/playlist?list=PLUDQBKByyUAU) |
+| Homework 13 — Product App + Authentication | [homework/](homework/) | [Course Playlist](https://www.youtube.com/playlist?list=PLUDQBKByyUAU) |
 
 ## Key Takeaways
 1. **Password & Session Hygiene:** Always store passwords with `password_hash(..., PASSWORD_DEFAULT)`, verify with `password_verify()`, and call `session_regenerate_id(true)` upon login.

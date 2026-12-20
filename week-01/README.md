@@ -6,8 +6,8 @@ Setting up the local XAMPP (Apache + PHP) environment, writing core PHP output s
 ## Assignments
 | Assignment | Folder | Demo Video |
 |---|---|---|
-| In-Class Exercise (A, B, C Bonus) | [exercise/](exercise/) | _Pending_ |
-| Homework 01 — Personal Portfolio | [homework/](homework/) | _Pending_ |
+| In-Class Exercise (A, B, C Bonus) | [exercise/](exercise/) | [Watch Demo](https://youtu.be/yzgBDWtfYHM) |
+| Homework 01 — Personal Portfolio | [homework/](homework/) | [Watch Demo](https://youtu.be/tF0GwsI5aKU) |
 
 ## Key Takeaways
 1. **Server-Side Execution:** PHP runs on Apache and outputs plain HTML to the browser, keeping source logic hidden while generating dynamic content.

@@ -37,4 +37,4 @@ Copy `week-14/homework/product_app/` into `week-15/homework/product_app/` and up
   **Solution:** Updated `Security::sendHeaders()` to permit `https://code.jquery.com` in `script-src` while keeping strict restrictions on untrusted origins and inline scripts.
 
 ## Demo video
-_Pending — add YouTube URL once recorded_
+[Course YouTube Playlist](https://www.youtube.com/playlist?list=PLUDQBKByyUAU)

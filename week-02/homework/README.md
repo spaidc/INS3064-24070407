@@ -26,4 +26,4 @@ Build a single-file PHP application (`grade_calculator.php`) that stores student
 - **Deterministic tie-breaking in sorting:** Added a secondary `strcmp()` comparison on student names inside the `usort()` callback when two students share the same rounded average so the rank order stays consistent.
 
 ## Demo video
-_Pending — add YouTube URL once recorded_
+https://youtu.be/XS7ABUAoo8o

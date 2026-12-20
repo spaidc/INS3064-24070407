@@ -36,4 +36,4 @@ Copy forward Week 12's MVC `product_app/` into `week-13/homework/product_app/` a
 - **Keeping `ProductController` and `CategoryController` routes uniformly protected:** Placed `Auth::requireAuth()` inside each protected controller's `__construct()`, ensuring no CRUD sub-route can bypass authentication.
 
 ## Demo video
-_Pending — add YouTube URL once recorded_
+[Course YouTube Playlist](https://www.youtube.com/playlist?list=PLUDQBKByyUAU)

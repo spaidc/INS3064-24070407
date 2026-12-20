@@ -6,8 +6,8 @@ Multi-table `INNER` and `LEFT` joins, `IS NULL` anti-joins, derived tables, scal
 ## Assignments
 | Assignment | Folder | Demo Video |
 |---|---|---|
-| In-Class Exercise (A, B, C Bonus) | [exercise/](exercise/) | _Pending_ |
-| Homework 07 — 10 Advanced Bookstore Queries | [homework/](homework/) | _Pending_ |
+| In-Class Exercise (A, B, C Bonus) | [exercise/](exercise/) | [Watch Demo](https://youtu.be/voxJ_uWB8Zg) |
+| Homework 07 — 10 Advanced Bookstore Queries | [homework/](homework/) | [Watch Demo](https://youtu.be/qavJl7S2mms) |
 
 ## Key Takeaways
 1. **Anti-Joins & NULL Safety:** `LEFT JOIN` combined with `IS NULL` and `COALESCE()` surfaces missing relationships (empty categories, unsold books, zero-order customers) without losing rows.

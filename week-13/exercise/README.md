@@ -34,4 +34,4 @@ Build a multi-page authentication portal (`auth_app/`) implementing `password_ha
 - **Maintaining session fixation protection during Remember Me auto-login:** Called `session_regenerate_id(true)` immediately when auto-logging a visitor in from a valid `remember_me` cookie before rotating the token.
 
 ## Demo video
-_Pending — add YouTube URL once recorded_
+[Course YouTube Playlist](https://www.youtube.com/playlist?list=PLUDQBKByyUAU)

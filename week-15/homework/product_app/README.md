@@ -9,4 +9,4 @@ Final Week 15 evolution of `product_app/`, building on Week 14's security harden
 - Full CSRF (`X-CSRF-Token`), XSS escaping, PDO prepared statements, upload hardening, and non-JS MVC fallback preserved
 
 ## Demo video
-_Pending — add YouTube URL once recorded_
+[Course YouTube Playlist](https://www.youtube.com/playlist?list=PLUDQBKByyUAU)

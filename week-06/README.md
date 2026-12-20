@@ -6,8 +6,8 @@ Relational database modeling, Entity-Relationship Diagrams (Crow's Foot notation
 ## Assignments
 | Assignment | Folder | Demo Video |
 |---|---|---|
-| In-Class Exercise (A, B, C Bonus) | [exercise/](exercise/) | _Pending_ |
-| Homework 06 — Online Bookstore ERD & Schema | [homework/](homework/) | _Pending_ |
+| In-Class Exercise (A, B, C Bonus) | [exercise/](exercise/) | [Watch Demo](https://youtu.be/jvchEN76GgM) |
+| Homework 06 — Online Bookstore ERD & Schema | [homework/](homework/) | [Watch Demo](https://youtu.be/pvufRsPZ1oA) |
 
 ## Key Takeaways
 1. **3NF Elimination of Anomalies:** Removing partial dependencies (2NF) and transitive dependencies (3NF) ensures entities like instructors, publishers, and customers are stored once without update anomalies.

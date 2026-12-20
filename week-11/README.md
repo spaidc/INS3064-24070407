@@ -6,8 +6,8 @@ Applying Object-Oriented PHP (classes, inheritance, interfaces, abstract classes
 ## Assignments
 | Assignment | Folder | Demo Video |
 |---|---|---|
-| In-Class Exercise (A, B, C Bonus) | [exercise/](exercise/) | _Pending_ |
-| Homework 11 — Contact Manager (MVC) | [homework/](homework/) | _Pending_ |
+| In-Class Exercise (A, B, C Bonus) | [exercise/](exercise/) | [Watch Demo](https://youtu.be/3XNbcAxLsXk) |
+| Homework 11 — Contact Manager (MVC) | [homework/](homework/) | [Watch Demo](https://youtu.be/EAdM9oWAV6o) |
 
 ## Key Takeaways
 1. **Separation of Concerns (MVC):** Models own PDO queries and validation, Controllers coordinate requests/redirects/flash state, and Views strictly handle escaped HTML rendering.

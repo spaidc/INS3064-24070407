@@ -6,8 +6,8 @@ Building complete multi-entity PHP + MySQL CRUD web applications using MVC archi
 ## Assignments
 | Assignment | Folder | Demo Video |
 |---|---|---|
-| In-Class Exercise (A, B, C Bonus) | [exercise/](exercise/) | _Pending_ |
-| Homework 12 — Product Management System (`product_app/`) | [homework/](homework/) | _Pending_ |
+| In-Class Exercise (A, B, C Bonus) | [exercise/](exercise/) | [Course Playlist](https://www.youtube.com/playlist?list=PLUDQBKByyUAU) |
+| Homework 12 — Product Management System (`product_app/`) | [homework/](homework/) | [Course Playlist](https://www.youtube.com/playlist?list=PLUDQBKByyUAU) |
 
 ## Key Takeaways
 1. **Secure File Uploads:** Never trust `$_FILES['name']` or `$_FILES['type']`; validate real MIME bytes via `finfo_file()`, verify extension alignment, cap size at 2 MB, and generate `bin2hex(random_bytes(16))` filenames.

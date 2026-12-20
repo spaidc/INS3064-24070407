@@ -26,4 +26,4 @@ Implement exception-driven form processing (`try-catch-finally`), custom excepti
 - **Keeping two independent forms testable on one page:** Added a hidden `demo_mode` field (`ex_ac` vs. `ex_b`) so submitting either form executes only its corresponding handler while preserving sticky values.
 
 ## Demo video
-_Pending — add YouTube URL once recorded_
+https://youtu.be/-ntafFF8lAg

@@ -26,4 +26,4 @@ Design normalized relational schemas in `session06_exercise.sql` across three ex
 - **Self-referencing `categories.parent_id` and `posts.category_id` with `ON DELETE SET NULL`:** Ensured both foreign key columns explicitly allow `NULL` so InnoDB accepts `ON DELETE SET NULL` without schema creation errors.
 
 ## Demo video
-_Pending — add YouTube URL once recorded_
+https://youtu.be/jvchEN76GgM

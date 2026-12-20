@@ -6,8 +6,8 @@ Writing SQL data manipulation statements (`INSERT`, `UPDATE`, `DELETE`) and anal
 ## Assignments
 | Assignment | Folder | Demo Video |
 |---|---|---|
-| In-Class Exercise (A, B, C Bonus) | [exercise/](exercise/) | _Pending_ |
-| Homework 05 — 10 University SQL Queries | [homework/](homework/) | _Pending_ |
+| In-Class Exercise (A, B, C Bonus) | [exercise/](exercise/) | [Watch Demo](https://youtu.be/Zru87edDmAY) |
+| Homework 05 — 10 University SQL Queries | [homework/](homework/) | [Watch Demo](https://youtu.be/8pM4BEa5YKA) |
 
 ## Key Takeaways
 1. **CRUD & Filtering Precision:** Combining `WHERE` comparisons, `BETWEEN`, `IN`, and `LIKE` patterns targets exact subsets safely before `UPDATE` or `DELETE`.

@@ -6,8 +6,8 @@ Designing relational database schemas in MySQL/MariaDB (`InnoDB`, `utf8mb4`), se
 ## Assignments
 | Assignment | Folder | Demo Video |
 |---|---|---|
-| In-Class Exercise (A, B, C Bonus) | [exercise/](exercise/) | _Pending_ |
-| Homework 04 — University Database | [homework/](homework/) | _Pending_ |
+| In-Class Exercise (A, B, C Bonus) | [exercise/](exercise/) | [Watch Demo](https://youtu.be/jETN8dp8KMI) |
+| Homework 04 — University Database | [homework/](homework/) | [Watch Demo](https://youtu.be/Yh7y-wDl6Ts) |
 
 ## Key Takeaways
 1. **Dependency Order & Referential Integrity:** Creating parent tables before child tables and choosing deliberate `ON DELETE` rules (`RESTRICT`, `SET NULL`, `CASCADE`) keeps relational data consistent.

@@ -26,4 +26,4 @@ Practice multi-table `JOIN`s, aggregate reporting (`GROUP BY`, `HAVING`, derived
 - **Preserving zero-revenue categories when filtering out cancelled orders in Exercise B Q1:** Replaced a restrictive `WHERE` clause with `SUM(CASE WHEN o.status <> 'cancelled' THEN oi.quantity * oi.unit_price ELSE 0 END)` so `Toys` (`0.00`) remains visible alongside active categories.
 
 ## Demo video
-_Pending — add YouTube URL once recorded_
+https://youtu.be/voxJ_uWB8Zg

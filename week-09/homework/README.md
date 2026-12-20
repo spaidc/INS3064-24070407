@@ -28,4 +28,4 @@ Build a single-file PHP calculator (`calculator.php`) supporting `+`, `-`, `*`, 
 - **Modulo by small non-zero decimals in PHP 8:** Using PHP's `%` operator casts operands to integers (causing `10 % 0.5` to fail as `10 % 0`). Checking `$b == 0.0` for `DivisionByZeroException` and computing `fmod($a, $b)` handles both zero divisors and fractional operands safely.
 
 ## Demo video
-_Pending — add YouTube URL once recorded_
+https://youtu.be/phvwXfQTPIc

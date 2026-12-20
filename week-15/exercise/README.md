@@ -34,4 +34,4 @@ Build interactive jQuery UI components (accordion, tabs, modal), an AJAX JSON CR
   **Solution:** Applied `escapeHtml()` to both the product name and the query term first, escaped regex metacharacters, and only then wrapped matches with `<mark>...</mark>`.
 
 ## Demo video
-_Pending — add YouTube URL once recorded_
+[Course YouTube Playlist](https://www.youtube.com/playlist?list=PLUDQBKByyUAU)

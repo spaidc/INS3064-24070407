@@ -31,4 +31,4 @@ Practice core PHP syntax inside XAMPP by writing three scripts: basic output and
 - **Timezone mismatch in `date()`:** XAMPP's default PHP configuration uses `Europe/Berlin`, which caused `date("G")` and `date("H:i:s")` to differ from local Vietnam time. Setting `date_default_timezone_set('Asia/Ho_Chi_Minh')` at the top of `personal.php` and `greeting.php` fixed the displayed hour and timestamps.
 
 ## Demo video
-_Pending — add YouTube URL once recorded_
+https://youtu.be/yzgBDWtfYHM

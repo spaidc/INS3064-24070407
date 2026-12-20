@@ -31,4 +31,4 @@ Build three interactive PHP form applications using `POST` handling, server-side
 - **Testing server-side validation when HTML5 blocks submission:** Added `novalidate` on `contact.php` so malformed emails or empty fields reach PHP's `filter_var()` and custom validation rules directly during testing and demos.
 
 ## Demo video
-_Pending — add YouTube URL once recorded_
+https://youtu.be/q1BVPSMS7eo

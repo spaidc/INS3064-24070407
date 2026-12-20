@@ -26,4 +26,4 @@ Design and create three relational MySQL databases in `session04_exercise.sql`: 
 - **MariaDB 10.4 `DATE` default limitation:** Avoided expression-based `DEFAULT (CURRENT_DATE)` on `DATE` columns (which MariaDB 10.4 does not accept uniformly) by declaring `joined_date DATE NOT NULL` with explicit seed dates and reserving `DEFAULT CURRENT_TIMESTAMP` for `TIMESTAMP`/`DATETIME` columns.
 
 ## Demo video
-_Pending — add YouTube URL once recorded_
+https://youtu.be/jETN8dp8KMI

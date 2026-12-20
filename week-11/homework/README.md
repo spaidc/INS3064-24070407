@@ -38,4 +38,4 @@ Copy forward Week 10's Contact Manager into `week-11/homework/contact_manager/` 
 - **Keeping URL routing portable in XAMPP subfolders without requiring `.htaccess` `AllowOverride`:** Designed `Router::resolveCurrentPath()` to support both `?route=/...` query parameters and `PATH_INFO` / `REQUEST_URI` paths (including `/contacts/*` aliases).
 
 ## Demo video
-_Pending — add YouTube URL once recorded_
+https://youtu.be/EAdM9oWAV6o

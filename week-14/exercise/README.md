@@ -40,4 +40,4 @@ Build a hardened authentication and file-upload mini-application (`secure_app/`)
   **Solution:** Denied all Apache requests to `secure_uploads/` via `.htaccess` and added `view_file.php` with `requireLogin()`, user ownership filtering, `basename()` path sanitization, and `readfile()`.
 
 ## Demo video
-_Pending — add YouTube URL once recorded_
+[Course YouTube Playlist](https://www.youtube.com/playlist?list=PLUDQBKByyUAU)

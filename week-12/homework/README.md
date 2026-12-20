@@ -38,4 +38,4 @@ Build a complete MVC Product & Category Management System (`product_app/`) featu
 - **Preserving both `search` and `category_id` across paginated pages:** Built a `buildPageUrl()` helper in `app/views/products/index.php` using `http_build_query()` so active filters remain intact across Previous/Page/Next clicks.
 
 ## Demo video
-_Pending — add YouTube URL once recorded_
+[Course YouTube Playlist](https://www.youtube.com/playlist?list=PLUDQBKByyUAU)

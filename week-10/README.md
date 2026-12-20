@@ -6,8 +6,8 @@ Connecting PHP 8 applications to MySQL/MariaDB via PDO (`ERRMODE_EXCEPTION`, `FE
 ## Assignments
 | Assignment | Folder | Demo Video |
 |---|---|---|
-| In-Class Exercise (A, B, C Bonus) | [exercise/](exercise/) | _Pending_ |
-| Homework 10 — Contact Manager (PDO CRUD) | [homework/](homework/) | _Pending_ |
+| In-Class Exercise (A, B, C Bonus) | [exercise/](exercise/) | [Watch Demo](https://youtu.be/flMbQ3palgY) |
+| Homework 10 — Contact Manager (PDO CRUD) | [homework/](homework/) | [Watch Demo](https://youtu.be/4dPHsRYTPR8) |
 
 ## Key Takeaways
 1. **Prepared Statements Everywhere:** Binding every dynamic value (`:name`, `:id`, `:search`, `PDO::PARAM_INT` for pagination) eliminates SQL injection vulnerabilities.

@@ -27,4 +27,4 @@ Write 10 well-documented SQL queries (`university_queries.sql`) targeting the `u
 - **Displaying `NULL` grades cleanly alongside completed grades in Query 10:** Used `COALESCE(e.letter_grade, 'N/A')` and `COALESCE(CAST(e.grade_point AS CHAR), 'N/A')` so active `enrolled` rows remain readable in the transcript table.
 
 ## Demo video
-_Pending — add YouTube URL once recorded_
+https://youtu.be/8pM4BEa5YKA

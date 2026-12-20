@@ -26,4 +26,4 @@ Design and implement an idempotent MySQL relational database (`university_db.sql
 - **Safe re-execution across foreign key dependencies:** Added both `DROP DATABASE IF EXISTS university_db` and reverse-order `DROP TABLE IF EXISTS` statements so the script executes cleanly top-to-bottom without constraint drop errors.
 
 ## Demo video
-_Pending — add YouTube URL once recorded_
+https://youtu.be/Yh7y-wDl6Ts

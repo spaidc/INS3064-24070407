@@ -34,4 +34,4 @@ Build a multi-file **Contact Manager** web application (`contact_manager/`) usin
 - **Preventing duplicate email false positives when editing a contact:** Passed `$excludeId` into `validateContactInput()` so the uniqueness check runs `WHERE email = :email AND id <> :id`, allowing users to update other fields without changing their email.
 
 ## Demo video
-_Pending — add YouTube URL once recorded_
+https://youtu.be/4dPHsRYTPR8

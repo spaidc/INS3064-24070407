@@ -31,4 +31,4 @@ Practice core PHP programming constructs across three scripts: calculating and c
 - **Preventing duplicate logic for multi-case testing in `bmi.php`:** Wrapping the formula and `if/elseif/else` chain inside `calculateBmi()` and `classifyBmi()` allowed both the primary card and the bonus 4-row table to share the exact same logic.
 
 ## Demo video
-_Pending — add YouTube URL once recorded_
+https://youtu.be/y_UF_ag9Kjg

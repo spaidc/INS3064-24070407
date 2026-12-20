@@ -27,4 +27,4 @@ Write 10 advanced SQL queries (`bookstore_queries.sql`) against the 3NF `booksto
 - **Avoiding fan-out multiplication in `v_book_sales_summary` (Query 9):** Pre-aggregated `order_items` and `reviews` separately by `book_id` before `LEFT JOIN`ing them to `books` and `publishers`, ensuring exact sales totals and exact review counts/averages.
 
 ## Demo video
-_Pending — add YouTube URL once recorded_
+https://youtu.be/qavJl7S2mms

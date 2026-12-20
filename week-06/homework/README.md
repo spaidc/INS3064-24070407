@@ -27,4 +27,4 @@ Design a 3NF relational database for an Online Bookstore system, documented in a
 - **Keeping `orders.total_amount` consistent with `order_items`:** Calculated every seeded order's `total_amount` directly from the sum of its `order_items.subtotal` values so subsequent aggregate reports reconcile cleanly.
 
 ## Demo video
-_Pending — add YouTube URL once recorded_
+https://youtu.be/pvufRsPZ1oA
